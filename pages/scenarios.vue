@@ -144,7 +144,7 @@ async function deleteScenario(scenario) {
   if (!scenario?.id) return;
   try {
     await axios.delete(
-      `https://michonmaximilien.dev/urbex-api/api/scenarios/${scenario.id}`,
+      `${API_BASE}/scenarios/${scenario.id}`,
       {
         headers: { Authorization: `Bearer ${token.value}` },
       }
@@ -240,6 +240,7 @@ import { useLeafletMap } from "@/src/composables/useLeafletMap";
 import { useCommuneWatcher } from "@/src/composables/useCommuneWatcher";
 
 const store = useScenarioStore();
+const API_BASE = useRuntimeConfig().public.apiBase;
 const { user, token, isClientReady, loadUserAndToken } = useUser();
 const communeShapes = ref([]);
 const editTitle = ref(false);
@@ -275,7 +276,7 @@ const selectedGeoJsonStyle = {
 onMounted(async () => {
   try {
     const res = await axios.get(
-      "https://michonmaximilien.dev/urbex-api/api/communes/shapes.geojson"
+      `${API_BASE}/communes/shapes.geojson`
     );
     if (res.data && res.data.features) {
       communeShapes.value = res.data.features.map((f) => ({

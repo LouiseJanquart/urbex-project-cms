@@ -55,6 +55,7 @@ import { ref } from "vue";
 import axios from "axios";
 
 export const useScenarioStore = defineStore("scenario", () => {
+  const API_BASE = useRuntimeConfig().public.apiBase;
   /**
    * @type {import('vue').Ref<Array>} scenarios - Liste des scénarios
    */
@@ -95,7 +96,7 @@ export const useScenarioStore = defineStore("scenario", () => {
    * @type {import('vue').Ref<String>} communeError - Message d'erreur lié aux communes
    */
   const communeError = ref("");
-  const API_URL = "https://michonmaximilien.dev/urbex-api/api/scenarios";
+  const API_URL = `${API_BASE}/scenarios`;
   /**
    * @type {import('vue').Ref<Array>} deletedMissionIds - Identifiants des missions supprimées
    */
@@ -158,7 +159,7 @@ export const useScenarioStore = defineStore("scenario", () => {
       for (const missionId of deletedMissionIds.value) {
         try {
           await axios.delete(
-            `https://michonmaximilien.dev/urbex-api/api/missions/${missionId}`,
+            `${API_BASE}/missions/${missionId}`,
             {
               headers: { Authorization: `Bearer ${token}` },
             }
@@ -173,7 +174,7 @@ export const useScenarioStore = defineStore("scenario", () => {
       for (const blockId of deletedBlockIds.value) {
         try {
           await axios.delete(
-            `https://michonmaximilien.dev/urbex-api/api/blocks/${blockId}`,
+            `${API_BASE}/blocks/${blockId}`,
             {
               headers: { Authorization: `Bearer ${token}` },
             }
@@ -191,7 +192,7 @@ export const useScenarioStore = defineStore("scenario", () => {
       if (!m._id_mission) {
         try {
           const res = await axios.post(
-            `https://michonmaximilien.dev/urbex-api/api/scenarios/${scenarioId}/missions`,
+            `${API_BASE}/scenarios/${scenarioId}/missions`,
             {
               position_mission: m.position,
               title_mission: m.title,
@@ -230,7 +231,7 @@ export const useScenarioStore = defineStore("scenario", () => {
           let res;
           if (ownerType === "scenario_intro") {
             res = await axios.post(
-              `https://michonmaximilien.dev/urbex-api/api/scenarios/${scenarioIdBlock}/intro/blocks`,
+              `${API_BASE}/scenarios/${scenarioIdBlock}/intro/blocks`,
               {
                 position_block: b.position,
                 type_block: b.type,
@@ -242,7 +243,7 @@ export const useScenarioStore = defineStore("scenario", () => {
             );
           } else if (ownerType === "scenario_outro") {
             res = await axios.post(
-              `https://michonmaximilien.dev/urbex-api/api/scenarios/${scenarioIdBlock}/outro/blocks`,
+              `${API_BASE}/scenarios/${scenarioIdBlock}/outro/blocks`,
               {
                 position_block: b.position,
                 type_block: b.type,
@@ -255,7 +256,7 @@ export const useScenarioStore = defineStore("scenario", () => {
           } else if (ownerType === "mission") {
             // missionId doit être à jour
             res = await axios.post(
-              `https://michonmaximilien.dev/urbex-api/api/missions/${
+              `${API_BASE}/missions/${
                 b._id_mission || b.mission_id
               }/blocks`,
               {
@@ -286,7 +287,7 @@ export const useScenarioStore = defineStore("scenario", () => {
       const missionId = m._id_mission || m.id;
       if (!missionId) continue;
       await axios.put(
-        `https://michonmaximilien.dev/urbex-api/api/missions/${missionId}`,
+        `${API_BASE}/missions/${missionId}`,
         {
           position_mission: m.position,
           title_mission: m.title,
@@ -303,7 +304,7 @@ export const useScenarioStore = defineStore("scenario", () => {
       const missionId = m._id_mission || m.id;
       if (!missionId) continue;
       await axios.put(
-        `https://michonmaximilien.dev/urbex-api/api/missions/${missionId}/prerequisites`,
+        `${API_BASE}/missions/${missionId}/prerequisites`,
         {
           prerequisites: Array.isArray(m.prerequisites)
             ? m.prerequisites.map(Number)
@@ -314,7 +315,7 @@ export const useScenarioStore = defineStore("scenario", () => {
     }
     // 4. Mettre à jour l'ordre des missions
     await axios.put(
-      `https://michonmaximilien.dev/urbex-api/api/scenarios/${scenarioId}/missions/reorder`,
+      `${API_BASE}/scenarios/${scenarioId}/missions/reorder`,
       missions.value.map((m, idx) => ({
         id: m._id_mission || m.id,
         position: idx + 1,
@@ -323,7 +324,7 @@ export const useScenarioStore = defineStore("scenario", () => {
     );
     // 5. Mettre à jour les communes
     await axios.post(
-      `https://michonmaximilien.dev/urbex-api/api/scenarios/${scenarioId}/communes`,
+      `${API_BASE}/scenarios/${scenarioId}/communes`,
       {
         commune_ids: communes.value.map((c) => c.id),
       },
@@ -348,7 +349,7 @@ export const useScenarioStore = defineStore("scenario", () => {
           let res;
           if (ownerType === "scenario_intro") {
             res = await axios.post(
-              `https://michonmaximilien.dev/urbex-api/api/scenarios/${scenarioIdBlock}/intro/blocks`,
+              `${API_BASE}/scenarios/${scenarioIdBlock}/intro/blocks`,
               {
                 position_block: b.position,
                 type_block: b.type,
@@ -360,7 +361,7 @@ export const useScenarioStore = defineStore("scenario", () => {
             );
           } else if (ownerType === "scenario_outro") {
             res = await axios.post(
-              `https://michonmaximilien.dev/urbex-api/api/scenarios/${scenarioIdBlock}/outro/blocks`,
+              `${API_BASE}/scenarios/${scenarioIdBlock}/outro/blocks`,
               {
                 position_block: b.position,
                 type_block: b.type,
@@ -372,7 +373,7 @@ export const useScenarioStore = defineStore("scenario", () => {
             );
           } else if (ownerType === "mission" && missionId) {
             res = await axios.post(
-              `https://michonmaximilien.dev/urbex-api/api/missions/${missionId}/blocks`,
+              `${API_BASE}/missions/${missionId}/blocks`,
               {
                 position_block: b.position,
                 type_block: b.type,
@@ -399,7 +400,7 @@ export const useScenarioStore = defineStore("scenario", () => {
       if (b._id_block) {
         try {
           await axios.put(
-            `https://michonmaximilien.dev/urbex-api/api/blocks/${b._id_block}`,
+            `${API_BASE}/blocks/${b._id_block}`,
             {
               position_block: b.position,
               type_block: b.type,
@@ -421,7 +422,7 @@ export const useScenarioStore = defineStore("scenario", () => {
         (b) => b._id_block || b.id
       );
       await axios.put(
-        `https://michonmaximilien.dev/urbex-api/api/scenarios/${scenarioId}/intro/blocks/reorder`,
+        `${API_BASE}/scenarios/${scenarioId}/intro/blocks/reorder`,
         { blockIds },
         { headers: { Authorization: `Bearer ${token}` } }
       );
@@ -431,7 +432,7 @@ export const useScenarioStore = defineStore("scenario", () => {
         (b) => b._id_block || b.id
       );
       await axios.put(
-        `https://michonmaximilien.dev/urbex-api/api/scenarios/${scenarioId}/outro/blocks/reorder`,
+        `${API_BASE}/scenarios/${scenarioId}/outro/blocks/reorder`,
         { blockIds },
         { headers: { Authorization: `Bearer ${token}` } }
       );
@@ -449,7 +450,7 @@ export const useScenarioStore = defineStore("scenario", () => {
           .filter(Boolean);
         if (reorderPayload.length) {
           await axios.put(
-            `https://michonmaximilien.dev/urbex-api/api/missions/${missionId}/blocks/reorder`,
+            `${API_BASE}/missions/${missionId}/blocks/reorder`,
             reorderPayload,
             { headers: { Authorization: `Bearer ${token}` } }
           );

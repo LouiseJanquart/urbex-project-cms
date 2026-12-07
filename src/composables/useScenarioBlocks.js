@@ -2,6 +2,7 @@ import { ref } from "vue";
 import axios from "axios";
 
 export function useScenarioBlocks(store, token, showToast) {
+  const API_BASE = useRuntimeConfig().public.apiBase;
   const showIntroAddMenu = ref(false);
   const showOutroAddMenu = ref(false);
 
@@ -18,7 +19,7 @@ export function useScenarioBlocks(store, token, showToast) {
       if (section === "intro") {
         // Toujours côté backend pour intro
         res = await axios.post(
-          `https://michonmaximilien.dev/urbex-api/api/scenarios/${store.selectedScenario.id}/intro/blocks`,
+          `${API_BASE}/scenarios/${store.selectedScenario.id}/intro/blocks`,
           payload,
           { headers: { Authorization: `Bearer ${token.value}` } }
         );
@@ -37,7 +38,7 @@ export function useScenarioBlocks(store, token, showToast) {
       } else if (section === "outro") {
         // Toujours côté backend pour outro
         res = await axios.post(
-          `https://michonmaximilien.dev/urbex-api/api/scenarios/${store.selectedScenario.id}/outro/blocks`,
+          `${API_BASE}/scenarios/${store.selectedScenario.id}/outro/blocks`,
           payload,
           { headers: { Authorization: `Bearer ${token.value}` } }
         );
@@ -66,7 +67,7 @@ export function useScenarioBlocks(store, token, showToast) {
         } else {
           // Mission existante en base, on peut appeler l'API
           res = await axios.post(
-            `https://michonmaximilien.dev/urbex-api/api/missions/${mission._id_mission}/blocks`,
+            `${API_BASE}/missions/${mission._id_mission}/blocks`,
             payload,
             { headers: { Authorization: `Bearer ${token.value}` } }
           );

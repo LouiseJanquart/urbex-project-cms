@@ -3,6 +3,12 @@ export default defineNuxtConfig({
   compatibilityDate: '2025-07-15',
   devtools: { enabled: true },
   devServer: { port: 4000 },
+  // URL de l'API : NUXT_PUBLIC_API_BASE dans .env, sinon l'API lancée en local
+  runtimeConfig: {
+    public: {
+      apiBase: 'http://localhost:3000/api'
+    }
+  },
   css: [
     '@/src/styles/main.scss',
     'leaflet/dist/leaflet.css'
