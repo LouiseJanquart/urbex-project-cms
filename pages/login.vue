@@ -24,12 +24,13 @@ const mail = ref("");
 const password = ref("");
 const error = ref("");
 const router = useRouter();
+const API_BASE = useRuntimeConfig().public.apiBase;
 
 async function login() {
   error.value = "";
   try {
     const res = await axios.post(
-      "https://michonmaximilien.dev/urbex-api/api/login",
+      `${API_BASE}/login`,
       {
         mail_user: mail.value,
         password_user: password.value,
