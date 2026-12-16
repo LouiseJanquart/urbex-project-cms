@@ -6,7 +6,7 @@ export default defineNuxtConfig({
   // URL de l'API : NUXT_PUBLIC_API_BASE dans .env, sinon l'API lancée en local
   runtimeConfig: {
     public: {
-      apiBase: 'http://localhost:3000/api'
+      apiBase: process.env.NUXT_PUBLIC_API_BASE || 'http://localhost:3000/api'
     }
   },
   css: [
